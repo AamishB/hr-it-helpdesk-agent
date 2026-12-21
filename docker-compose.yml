@@ -8,6 +8,8 @@ services:
       - POSTGRES_DB=${POSTGRES_DB}
       - MCP_DB_USER=${MCP_DB_USER}
       - MCP_DB_PASSWORD=${MCP_DB_PASSWORD}
+      - APP_DB_USER=${APP_DB_USER}
+      - APP_DB_PASSWORD=${APP_DB_PASSWORD}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
