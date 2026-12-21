@@ -6,10 +6,10 @@ from dataclasses import dataclass
 import psycopg
 from dotenv import load_dotenv
 from pgvector.psycopg import register_vector
-from pgvector.conninfo  import make_conninfo
-from pgvector.rows import dict_row
+from psycopg.conninfo  import make_conninfo
+from psycopg.rows import dict_row
 
-from app.rag.embedder import embedded_query
+from app.rag.embedder import embed_query
 
 load_dotenv()
 
@@ -37,20 +37,20 @@ def _conninfo() -> str:
         password=os.environ["APP_DB_PASSWORD"],
     )
     
-def retrive(
+def retrieve(
     question: str, top_k: int = TOP_K, min_similarity: float = MIN_SIMILARITY
 ) -> list[RetrievedChunk]:
-    query_vec = embedded_query(question)
+    query_vec = embed_query(question)
     with psycopg.connect(_conninfo(), row_factory=dict_row) as conn:
         register_vector(conn)
         rows = conn.execute(
             """
-            SELECT doc_title, section, source_file, content
-                1 - (embedding <=> %s) AS similarity
+            SELECT doc_title, section, source_file, content,
+                   1 - (embedding <=> %s) AS similarity
             FROM rag.policy_chunks
             ORDER BY embedding <=> %s
             LIMIT %s
             """,
             (query_vec,query_vec,top_k),
         ).fetchall()
-    return [RetrievedChunk(**r) for r in rows if r["Similarity"] >= min_similarity]
+    return [RetrievedChunk(**r) for r in rows if r["similarity"] >= min_similarity]
