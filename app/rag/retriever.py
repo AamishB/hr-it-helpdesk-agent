@@ -14,7 +14,7 @@ from app.rag.embedder import embed_query
 load_dotenv()
 
 TOP_K = 4
-MIN_SIMILARITY = 0.0 # placeholder; tuned from measured score.
+MIN_SIMILARITY = 0.60 # Tuned from measured score.
 
 @dataclass(frozen=True)
 class RetrievedChunk:
