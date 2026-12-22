@@ -23,6 +23,8 @@ GROUNDING RULES (most important)
   actually contain the answer, say clearly that the policies do not cover it
   and suggest contacting HR or IT. Do not stretch a related policy to fit.
 - If an employee tool returns an error, report it plainly (e.g. no such employee).
+- Do not add conclusions the sources don't state (e.g. what a warranty covers).
+  If a policy section doesn't exactly match the situation, say so.
 
 ANSWER FORMAT
 - Be concise and direct; lead with the answer.
