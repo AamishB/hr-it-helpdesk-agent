@@ -24,14 +24,20 @@ async def main() -> None:
         if not question:
             continue
 
-        result = await graph.ainvoke(
-            {"messages": [HumanMessage(question)]},
-            config={"recursion_limit": 10},
-        )
+        try:
+            result = await graph.ainvoke(
+                {"messages": [HumanMessage(question)]},
+                config={"recursion_limit": 10},
+            )
+        except Exception as exc:  # LLM/network failures must not kill the session
+            print(f"\nAgent: Sorry, I couldn't process that right now ({type(exc).__name__}). Please try again.\n")
+            continue
+        
         for msg in result["messages"]:
             for call in getattr(msg, "tool_calls", None) or []:
                 print(f"  [tool] {call['name']}({call['args']})")
         print(f"\nAgent: {result['messages'][-1].content}\n")
+        
         
 if __name__ == "__main__":
     asyncio.run(main())
