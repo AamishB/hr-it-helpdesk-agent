@@ -16,7 +16,7 @@ from app.agent.guard_nodes import (
 from app.agent.prompts import SYSTEM_PROMPT
 
 
-def build_graph(tools: list):
+def build_graph(tools: list, checkpointer=None):
     llm = ChatGroq(model=os.environ["GROQ_MODEL"], temperature=0, max_tokens=512, reasoning_effort="none").bind_tools(tools)
 
     async def agent(state: HelpdeskState) -> dict:
@@ -37,4 +37,4 @@ def build_graph(tools: list):
     graph.add_conditional_edges("agent", tools_condition, {"tools": "tools", END: "output_guard"})
     graph.add_edge("tools", "agent")
     graph.add_edge("output_guard", END)
-    return graph.compile()
+    return graph.compile(checkpointer=checkpointer)
