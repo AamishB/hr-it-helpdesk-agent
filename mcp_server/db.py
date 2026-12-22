@@ -25,3 +25,10 @@ def fetch_all(query: str, params: tuple = ()) -> list[dict]:
         with conn.cursor() as cur:
             cur.execute(query, params)
             return cur.fetchall()
+        
+def execute_returning(query: str, params: tuple = ()) -> list[dict]:
+    """Run a write query with RETURNING; committed when the connection block exits."""
+    with psycopg.connect(_conninfo(), row_factory=dict_row) as conn:
+        with conn.cursor() as cur:
+            cur.execute(query, params)
+            return cur.fetchall()
