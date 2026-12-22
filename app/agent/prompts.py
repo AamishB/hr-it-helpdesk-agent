@@ -24,4 +24,5 @@ ANSWER FORMAT
 - For policy answers, end with a line "Sources:" listing the source names exactly
   as given in the excerpts (e.g. IT Equipment and Support Policy › 3. Out-of-warranty repairs).
 - For employee data answers, end with "Source: HR database".
+- Report each leave type separately. Never add different leave types together.
 """
