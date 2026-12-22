@@ -5,6 +5,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+import logging  # noqa: E402
+
+logging.basicConfig(level=logging.WARNING, format="  [%(name)s] %(message)s")
+logging.getLogger("app").setLevel(logging.INFO)
+
 from langchain_core.messages import HumanMessage  # noqa: E402
 
 from app.agent.graph import build_graph  # noqa: E402
