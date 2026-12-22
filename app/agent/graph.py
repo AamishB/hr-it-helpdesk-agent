@@ -10,7 +10,7 @@ from app.agent.prompts import SYSTEM_PROMPT
 
 
 def build_graph(tools: list):
-    llm = ChatGroq(model=os.environ["GROQ_MODEL"], temperature=0, reasoning_effort="none").bind_tools(tools)
+    llm = ChatGroq(model=os.environ["GROQ_MODEL"], temperature=0, max_tokens=512, reasoning_effort="none").bind_tools(tools)
 
     async def agent(state: MessagesState) -> dict:
         messages = [SystemMessage(SYSTEM_PROMPT), *state["messages"]]
