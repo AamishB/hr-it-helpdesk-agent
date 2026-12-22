@@ -72,12 +72,14 @@ def output_guard(state: HelpdeskState) -> dict:
         log.info("output_guard redacted PII types: %s", list(redacted.found))
     text = redacted.text
 
-    citations = [
-        source
-        for msg in state["messages"]
-        if isinstance(msg, ToolMessage) and msg.name == "search_policies"
-        for source in _SOURCE_RE.findall(msg.content)
-    ]
+    citations: list[str] = []
+    for msg in reversed(state["messages"][:-1]):
+        if isinstance(msg, HumanMessage):
+            break  # stop at the start of the current turn
+        if isinstance(msg, ToolMessage) and msg.name == "search_policies":
+            citations.extend(_SOURCE_RE.findall(msg.content))
+    citations.reverse()
+    
     if citations and "source" not in text.lower():
         text += "\n\nSources: " + "; ".join(dict.fromkeys(citations))
 
