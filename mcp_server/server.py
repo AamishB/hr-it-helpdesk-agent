@@ -1,11 +1,11 @@
 """MCP server exposing typed, read-only HR/IT tools over Postgres."""
 import os
-from typing import Annotated
+from typing import Annotated, Literal
 
 from mcp.server.fastmcp import FastMCP
 from pydantic import Field
 
-from mcp_server.db import fetch_all
+from mcp_server.db import fetch_all, execute_returning
 
 EmployeeId = Annotated[
     str,
@@ -96,6 +96,34 @@ def get_assigned_assets(employee_id: EmployeeId) -> dict:
         (employee_id,),
     )
     return {"employee_id": employee_id, "assets": rows}
+
+@mcp.tool()
+def create_ticket(
+    employee_id: EmployeeId,
+    category: Literal["HR", "IT"],
+    summary: Annotated[str, Field(min_length=10, max_length=300)],
+    priority: Literal["low", "medium", "high"] = "medium",
+) -> dict:
+    """Create an HR or IT support ticket for an employee. Only call this when the
+    user explicitly asks for a ticket or agrees to one. Priority: high = unable to
+    work, medium = default, low = minor issue."""
+    if not _employee_exists(employee_id):
+        return _not_found(employee_id)
+    row = execute_returning(
+        """
+        INSERT INTO helpdesk.tickets (employee_id, category, priority, summary)
+        VALUES (%s, %s, %s, %s)
+        RETURNING ticket_id, status, created_at::text AS created_at
+        """,
+        (employee_id, category, priority, summary),
+    )[0]
+    return {
+        "ticket_ref": f"TKT-{row['ticket_id']:05d}",
+        "status": row["status"],
+        "category": category,
+        "priority": priority,
+        "created_at": row["created_at"],
+    }
 
 
 if __name__ == "__main__":
