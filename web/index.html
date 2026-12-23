@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HR &amp; IT Helpdesk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="hero">
+        <img src="/concierge.png" alt="" class="concierge" />
+        <div class="hero-text">
+          <h1>How can I help?</h1>
+          <p class="subtitle">
+            Ask about leave, remote work, IT equipment or security, by typing or
+            speaking.
+          </p>
+        </div>
+        <div class="chips" id="chips">
+          <button type="button" class="chip">
+            How many leave days does E102 have left?
+          </button>
+          <button type="button" class="chip">
+            Can I carry forward unused leave?
+          </button>
+          <button type="button" class="chip">
+            I'm E108 and my laptop screen is broken
+          </button>
+        </div>
+      </aside>
+
+      <main class="conversation">
+        <section class="chat" id="chat" aria-live="polite"></section>
+        <p class="status" id="status" role="status"></p>
+        <form class="composer" id="composer">
+          <input
+            id="input"
+            type="text"
+            placeholder="Type a message…"
+            autocomplete="off"
+            maxlength="1000"
+            aria-label="Message"
+          />
+          <button
+            type="button"
+            class="icon-btn"
+            id="mic"
+            aria-label="Speak your question"
+            title="Speak"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" x2="12" y1="19" y2="22" />
+            </svg>
+          </button>
+          <button
+            type="submit"
+            class="icon-btn send"
+            aria-label="Send"
+            title="Send"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          </button>
+        </form>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
