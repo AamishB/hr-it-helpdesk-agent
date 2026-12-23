@@ -28,6 +28,12 @@ _SOURCE_RE = re.compile(r"^\[\d+\] Source: (.+)$", re.MULTILINE)
 class HelpdeskState(MessagesState):
     blocked: str | None
 
+def _previous_reply(state: HelpdeskState) -> str | None:
+    """The assistant's last text answer before the current user message, if any."""
+    for msg in reversed(state["messages"][:-1]):
+        if isinstance(msg, AIMessage) and msg.content and not msg.tool_calls:
+            return msg.content
+    return None
 
 def input_guard(state: HelpdeskState) -> dict:
     last = state["messages"][-1]
@@ -44,7 +50,7 @@ def input_guard(state: HelpdeskState) -> dict:
             if injection:
                 log.info("input_guard blocked injection (%s)", injection)
                 blocked = "injection"
-            elif not is_on_topic(redacted.text):
+            elif not is_on_topic(redacted.text, _previous_reply(state)):
                 blocked = "off_topic"
             else:
                 blocked = None
