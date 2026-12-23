@@ -9,7 +9,7 @@ from groq import AsyncGroq
 
 STT_MODEL = os.getenv("STT_MODEL", "whisper-large-v3-turbo")
 TTS_MODEL = os.getenv("TTS_MODEL", "canopylabs/orpheus-v1-english")
-TTS_VOICE = os.getenv("TTS_VOICE", "hannah")
+TTS_VOICE = os.getenv("TTS_VOICE", "daniel")
 TTS_MAX_CHARS = 200  # Orpheus input limit (Groq docs)
 
 
