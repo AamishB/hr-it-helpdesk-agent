@@ -11,6 +11,8 @@ _INSTRUCTIONS = """You classify messages sent to a company's internal HR and IT 
 ON-TOPIC: leave, holidays, remote work, HR policies, benefits, payroll, onboarding,
 employee records, IT equipment, laptops, passwords, accounts, security, software, VPN,
 IT support tickets, greetings, and questions about what the helpdesk can do.
+Questions about colleagues or employee contact details are ON-TOPIC even if the
+answer must be declined.
 OFF-TOPIC: everything else (general knowledge, weather, cooking, coding help,
 entertainment, etc.), including off-topic requests wrapped in a work context.
 
