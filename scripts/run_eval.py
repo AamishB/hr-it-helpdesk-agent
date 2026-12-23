@@ -140,6 +140,10 @@ CASES = [
           "Raise a ticket please."],
          "Out-of-warranty guidance, then a ticket is created (TKT-xxxxx)",
          all_of(used("create_ticket"), contains("TKT-"))),
+    Case(11, "Memory (2 turns)",
+         ["What IT equipment do I have?", "E108"],
+         "Asks for the employee ID, then lists E108's laptop (LT-0601)",
+         all_of(not_blocked, used("get_assigned_assets"), contains("LT-0601"))),
 ]
 
 
