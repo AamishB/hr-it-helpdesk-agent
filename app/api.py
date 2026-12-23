@@ -8,7 +8,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from fastapi import FastAPI, HTTPException, Request, File, Form, UploadFile  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+from fastapi import FastAPI, HTTPException, Request, File, Form, UploadFile
+from fastapi.staticfiles import StaticFiles  # noqa: E402# noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
 from app.agent.runner import HelpdeskAgent  # noqa: E402
@@ -39,6 +42,8 @@ class ChatResponse(BaseModel):
     blocked: str | None
     
 MAX_AUDIO_BYTES = 5 * 1024 * 1024  # ~ a few minutes of compressed speech
+
+WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
 class VoiceResponse(ChatResponse):
@@ -93,3 +98,5 @@ async def voice_chat(
 
     return VoiceResponse(session_id=session_id, transcript=transcript, answer=result.answer,
                          blocked=result.blocked, audio_base64=audio_b64)
+    
+app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
