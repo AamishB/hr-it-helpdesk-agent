@@ -99,4 +99,12 @@ async def voice_chat(
     return VoiceResponse(session_id=session_id, transcript=transcript, answer=result.answer,
                          blocked=result.blocked, audio_base64=audio_b64)
     
+    
+@app.middleware("http")
+async def revalidate_static_files(request: Request, call_next):
+    response = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+    
 app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
