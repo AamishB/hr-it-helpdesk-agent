@@ -4,13 +4,14 @@ import sys
 from pathlib import Path
 
 import httpx
+import uuid
 
 path = Path(sys.argv[1])
 with path.open("rb") as f:
     response = httpx.post(
         "http://127.0.0.1:8000/api/voice",
         files={"audio": (path.name, f)},
-        data={"session_id": "voice-test"},
+        data={"session_id": f"voice-{uuid.uuid4()}"},
         timeout=120,
     )
 response.raise_for_status()
