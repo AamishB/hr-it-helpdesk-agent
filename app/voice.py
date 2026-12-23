@@ -82,6 +82,7 @@ def _concat_wav(parts: list[bytes]) -> bytes:
         for i, part in enumerate(parts):
             with wave.open(io.BytesIO(part), "rb") as reader:
                 if i == 0:
-                    writer.setparams(reader.getparams())
+                    # Streamed WAVs carry a placeholder length; let the writer compute the real one.
+                    writer.setparams(reader.getparams()._replace(nframes=0))
                 writer.writeframes(reader.readframes(reader.getnframes()))
     return out.getvalue()
