@@ -45,7 +45,7 @@ flowchart LR
 | Layer            | Choice                                                                                           |
 | ---------------- | ------------------------------------------------------------------------------------------------ |
 | Agent            | LangGraph (hand-built graph with guard nodes)                                                    |
-| LLM              | Groq: ▶ `your GROQ_MODEL` (agent), `llama-prompt-guard-2-86m` (injection), `gpt-oss-20b` (topic) |
+| LLM              | Groq: `qwen/qwen3.8-27b` (agent), `llama-prompt-guard-2-86m` (injection), `gpt-oss-20b` (topic) |
 | Embeddings       | `BAAI/bge-small-en-v1.5` via fastembed (local, CPU)                                              |
 | Vector DB + data | Postgres 17 + pgvector (HNSW, cosine)                                                            |
 | MCP              | Official MCP Python SDK (FastMCP), `langchain-mcp-adapters` on the client side                   |
@@ -58,7 +58,7 @@ flowchart LR
 Requirements: Docker Desktop and a free [Groq API key](https://console.groq.com).
 
 ```bash
-git clone https://github.com/▶your-username/hr-it-helpdesk-agent.git
+git clone https://github.com/AamishB/hr-it-helpdesk-agent.git
 cd hr-it-helpdesk-agent
 cp .env.example .env          # Windows: copy .env.example .env
 # edit .env: set GROQ_API_KEY (and change the passwords)
