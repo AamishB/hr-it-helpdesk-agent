@@ -16,6 +16,7 @@ mcp = FastMCP(
     "hr-it-helpdesk",
     host=os.getenv("MCP_HOST", "127.0.0.1"),
     port=int(os.getenv("MCP_PORT", "8001")),
+    stateless_http=True,
 )
 
 
